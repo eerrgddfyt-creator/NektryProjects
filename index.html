@@ -136,7 +136,7 @@ function cartao(p) {
     return `<article class="tile soon" style="${cores}"><div class="ic">${icone(p)}</div><div><div class="kind">${meta}</div><h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p><span class="tag">Em breve</span></div></article>`;
   }
   const site = p.site ? `<a class="btn alt" href="${esc(p.site)}">Conhecer o app</a>` : "";
-  return `<article class="tile" style="${cores}"><div class="ic">${icone(p)}</div><div><div class="kind">${meta}</div><h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>${p.resolve ? `<p class="solve"><b>Resolve:</b> ${esc(p.resolve)}</p>` : ""}<div class="acts"><a class="btn main dl-link" href="${pronto(p.link) ? esc(p.link) : "#"}">${esc(p.acao || "Baixar")}</a>${site}</div></div></article>`;
+  return `<article class="tile" style="${cores}"><div class="ic">${icone(p)}</div><div><div class="kind">${meta}</div><h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>${p.resolve ? `<p class="solve"><b>Resolve:</b> ${esc(p.resolve)}</p>` : ""}<div class="acts"><a class="btn main dl-link" href="${pronto(p.link) ? esc(p.link) : "#"}"${pronto(p.link) ? " download" : ""}>${esc(p.acao || "Baixar")}</a>${site}</div></div></article>`;
 }
 
 const grid = document.getElementById("grid");

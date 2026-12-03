@@ -150,13 +150,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 /* COLOQUE AQUI O LINK DIRETO DO APK OU DA PÁGINA DE DOWNLOAD. */
-const DOWNLOAD_URL = "COLE_AQUI_O_LINK_DO_APK";
+const DOWNLOAD_URL = "Caderninho.apk";
 
 const ready = DOWNLOAD_URL && !DOWNLOAD_URL.includes("COLE_AQUI");
 const toast = document.getElementById("toast");
 let timer;
 document.querySelectorAll(".dl-link").forEach(a => {
-  if (ready) { a.href = DOWNLOAD_URL; a.removeAttribute("href"); a.setAttribute("href", DOWNLOAD_URL); return; }
+  if (ready) { a.setAttribute("href", DOWNLOAD_URL); a.setAttribute("download", ""); return; }
   a.addEventListener("click", e => {
     if (a.getAttribute("href") !== "#") return;      /* botões que só rolam a página funcionam normal */
     e.preventDefault();
