@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1511">
+<meta name="description" content="Caderninho, o app da Nektry para anotar o que entra e sai, acompanhar contas e cumprir metas. Baixe para Android.">
+<title>Caderninho · seu dinheiro, em ordem</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 874 824'%3E%3Crect width='874' height='824' fill='%230b1511'/%3E%3Cpath fill='%23f3f1e8' d='M390 172H846L706 278H425L243 405 208 508H772L596 636H44L122 358Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1511;--panel:#112019;--ink:#f3f1e8;--mut:#9db0a4;--green:#1f7a4d;--mint:#86d9a9;--gold:#f2b632;--line:rgba(243,241,232,.11)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.num{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.lines{background-image:repeating-linear-gradient(to bottom,transparent 0 55px,var(--line) 55px 56px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:11px;font:700 21px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.brand svg{width:32px;height:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;transition:background .2s,transform .2s;cursor:pointer;border:0}
+.btn-main{background:var(--mint);color:#07130c}
+.btn-main:hover{background:#a2e6bf;transform:translateY(-1px)}
+.btn-line{border:1px solid var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--mut)}
+.btn-sm{padding:10px 18px;font-size:15px}
+.hero{position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:inherit;-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:72px 0 104px}
+h1{font-size:clamp(46px,7.2vw,96px);line-height:.94;letter-spacing:-.04em;font-weight:700}
+.lead{margin-top:26px;max-width:30em;color:var(--mut);font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.ledger{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.l-head{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:22px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px}
+.row input{appearance:none;width:20px;height:20px;border:1.5px solid var(--mut);border-radius:6px;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.row input:checked{background:var(--mint);border-color:var(--mint)}
+.row input:checked:after{content:"";width:5px;height:10px;border:solid #07130c;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row b{font-weight:600;font-variant-numeric:tabular-nums}
+.row .out{color:#f0b9a8}
+.row .in{color:var(--mint)}
+.row:has(input:not(:checked)) span,.row:has(input:not(:checked)) b{opacity:.38;text-decoration:line-through}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:20px}
+.total span{color:var(--mut)}
+.total output{font-size:38px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hint{margin-top:8px;font-size:13px;color:var(--mut)}
+section{padding:96px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1;letter-spacing:-.035em;font-weight:700;max-width:14em}
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.list li{list-style:none;display:grid;grid-template-columns:200px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.list li:first-child{padding-top:0}
+.list h3{font-size:26px;letter-spacing:-.02em}
+.list p{color:var(--mut);max-width:34em}
+.priv{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.priv p{color:var(--mut);font-size:19px;max-width:30em}
+.dl{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:64px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.dl p{color:var(--mut);margin-top:16px;max-width:32em}
+.meta{margin-top:18px;font-size:14px;color:var(--mut);max-width:34em}
+.mark{width:96px;height:auto;margin-bottom:28px}
+footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:#0b1511;padding:13px 20px;border-radius:12px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){
+ .hero .wrap,.split,.priv{grid-template-columns:1fr;gap:40px}
+ .hero .wrap{padding:44px 0 72px}
+ section{padding:72px 0}
+ .list li{grid-template-columns:1fr;gap:6px}
+ .dl{grid-template-columns:1fr;padding:36px 26px;border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#" aria-label="Caderninho, início">
+   <svg viewBox="0 0 874 824" aria-hidden="true"><path fill="#f3f1e8" d="M390 172H846L706 278H425L243 405 208 508H772L596 636H44L122 358Z" stroke="#f3f1e8" stroke-width="14" stroke-linejoin="round"/></svg>
+   caderninho
+  </a>
+  <a class="btn btn-main btn-sm dl-link" href="#download">Baixar</a>
+ </div>
+</header>
+
+<main>
+<div class="hero lines">
+ <div class="wrap">
+  <div>
+   <h1>Seu dinheiro, em ordem.</h1>
+   <p class="lead">Anote o que entra e o que sai, acompanhe suas contas e saiba quanto sobra no fim do mês. Sem planilha e sem complicação.</p>
+   <div class="cta">
+    <a class="btn btn-main dl-link" href="#download">Baixar para Android</a>
+    <a class="btn btn-line" href="#recursos">Ver o que tem dentro</a>
+   </div>
+  </div>
+  <div class="ledger" role="group" aria-label="Exemplo: marque os lançamentos para recalcular o saldo">
+   <div class="l-head"><span>Novembro</span><span>Exemplo</span></div>
+   <label class="row"><input type="checkbox" checked data-v="3200"><span>Salário</span><b class="in">+ R$ 3.200,00</b></label>
+   <label class="row"><input type="checkbox" checked data-v="450"><span>Trabalho extra</span><b class="in">+ R$ 450,00</b></label>
+   <label class="row"><input type="checkbox" checked data-v="-1100"><span>Aluguel</span><b class="out">− R$ 1.100,00</b></label>
+   <label class="row"><input type="checkbox" checked data-v="-486.3"><span>Mercado</span><b class="out">− R$ 486,30</b></label>
+   <label class="row"><input type="checkbox" checked data-v="-99.9"><span>Internet</span><b class="out">− R$ 99,90</b></label>
+   <div class="total"><span>Saldo do mês</span><output id="saldo" class="num" aria-live="polite">R$ 0,00</output></div>
+   <p class="hint">Desmarque um lançamento e veja o saldo mudar.</p>
+  </div>
+ </div>
+</div>
+
+<section id="recursos">
+ <div class="wrap split">
+  <h2>Tudo o que um caderno de contas precisa.</h2>
+  <ul class="list">
+   <li><h3>Anotações</h3><p>Registre cada entrada e saída na hora, do jeito que faria no papel.</p></li>
+   <li><h3>Contas</h3><p>Veja o que vence, o que já foi pago e receba lembretes para não esquecer nada.</p></li>
+   <li><h3>Resumo</h3><p>Gráficos dos últimos seis meses e de onde seu dinheiro realmente foi.</p></li>
+   <li><h3>Metas</h3><p>Defina objetivos e um limite para o mês. O app mostra quanto falta para chegar lá.</p></li>
+   <li><h3>Pix</h3><p>Gere um QR Code para receber um pagamento sem sair do app.</p></li>
+  </ul>
+ </div>
+</section>
+
+<section>
+ <div class="wrap priv">
+  <h2>Seus números ficam com você.</h2>
+  <p>O Caderninho funciona direto no seu aparelho, sem precisar criar conta. Se um dia quiser guardar seus dados na nuvem, é uma escolha sua.</p>
+ </div>
+</section>
+
+<section id="download">
+ <div class="wrap">
+  <div class="dl">
+   <div>
+    <svg class="mark" viewBox="0 0 874 824" aria-hidden="true"><path fill="#86d9a9" d="M390 172H846L706 278H425L243 405 208 508H772L596 636H44L122 358Z" stroke="#86d9a9" stroke-width="14" stroke-linejoin="round"/></svg>
+    <h2>Comece hoje.</h2>
+    <p>Baixe o Caderninho e deixe suas contas em ordem desde o primeiro lançamento.</p>
+    <p class="meta">Versão 6.1.0 para Android. Ao abrir o arquivo, o Android pode pedir permissão para instalar apps de fora da loja.</p>
+   </div>
+   <a class="btn btn-main dl-link" id="downloadBtn" href="#">Baixar o aplicativo</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Nektry. Caderninho é um app da Nektry.</span><span>Feito para deixar tudo em ordem.</span></div></footer>
+<div class="toast" id="toast" role="status">O link de download será disponibilizado em breve.</div>
+
+<script>
+/* COLOQUE AQUI O LINK DIRETO DO APK OU DA PÁGINA DE DOWNLOAD. */
+const DOWNLOAD_URL = "COLE_AQUI_O_LINK_DO_APK";
+
+const ready = DOWNLOAD_URL && !DOWNLOAD_URL.includes("COLE_AQUI");
+const toast = document.getElementById("toast");
+let timer;
+document.querySelectorAll(".dl-link").forEach(a => {
+  if (ready) { a.href = DOWNLOAD_URL; a.removeAttribute("href"); a.setAttribute("href", DOWNLOAD_URL); return; }
+  a.addEventListener("click", e => {
+    if (a.getAttribute("href") !== "#") return;      /* botões que só rolam a página funcionam normal */
+    e.preventDefault();
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove("show"), 2800);
+  });
+});
+
+/* Exemplo interativo do saldo */
+const fmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const boxes = [...document.querySelectorAll(".ledger input")];
+const saldo = document.getElementById("saldo");
+const calc = () => { saldo.textContent = fmt.format(boxes.reduce((s, b) => s + (b.checked ? +b.dataset.v : 0), 0)); };
+boxes.forEach(b => b.addEventListener("change", calc));
+calc();
+</script>
+</body>
+</html>
